@@ -1,0 +1,13 @@
+PORTUGUÊS PERSONAL 2.0 — ACADEMIA WEB PARA ANDROID
+
+Esta versión rediseñada incluye rutas de aprendizaje, lecciones, XP, gemas, reto diario,
+perfil, diccionario personal, voz pt-BR del dispositivo, micrófono cuando el navegador
+lo admite, lectura cultural, vocabulario, gramática, viajes, conversación y negocios.
+
+IMPORTANTE: este paquete ZIP no es un APK. Es una PWA preparada para instalarse desde
+un sitio HTTPS. Para instalar:
+1. Publica index.html, manifest.webmanifest y sw.js en un hosting HTTPS.
+2. Abre esa dirección en Chrome Android.
+3. Menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
+El audio usa las voces disponibles en el Android. El reconocimiento de voz depende
+del navegador y sus permisos. Parte del progreso se guarda localmente en el dispositivo.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19a86b"><meta name="description" content="Tu academia personal de portugués brasileño">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Português Personal 2.0</title>
+<style>
+:root{--green:#18a96b;--dark:#08784a;--lime:#b9ef55;--orange:#ffb84d;--pink:#ff7c9a;--blue:#63b8f5;--ink:#20382d;--muted:#718278;--bg:#f3faf5;--card:#fff;--line:#e0eee4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:82px}
+header{background:linear-gradient(125deg,#08784a,#1cbd79);color:white;padding:19px 17px 21px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px;letter-spacing:-.5px}.stats{display:flex;gap:8px}.pill{background:#ffffff26;border:1px solid #ffffff45;border-radius:18px;padding:6px 10px;font-weight:800;font-size:13px}
+h1{font-size:25px;margin:18px 0 4px}header p{margin:0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:auto;padding:14px}.screen{display:none}.screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px 0;box-shadow:0 4px 14px #16492b0a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:13px}.big{font-size:24px;font-weight:900}.progress{height:10px;background:#e6f0e8;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--green),#a5e65c);width:0}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:13px;background:var(--green);color:white;padding:11px 15px;font-weight:800;box-shadow:0 3px 0 var(--dark)}.btn:disabled{opacity:.45}.btn.secondary{background:#edf8f0;color:var(--dark);box-shadow:none;border:1px solid #d8ebdd}.btn.orange{background:var(--orange);color:#543300;box-shadow:0 3px 0 #d28b26}.btn.small{padding:8px 11px;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#708078;font-size:11px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px}nav button b{font-size:21px}nav button.active{color:var(--green)}
+.hero{background:linear-gradient(130deg,#e0f8e8,#f4ffda);border:1px solid #d5efdc;border-radius:20px;padding:16px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.module{border:1px solid var(--line);border-radius:17px;background:white;padding:13px;text-align:left;min-height:128px;color:var(--ink)}
+.module .emoji{font-size:28px}.module strong{display:block;margin:5px 0}.module small{color:var(--muted)}
+.lesson-list{display:grid;gap:10px}.lesson{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:white}
+.lesson .bubble{width:46px;height:46px;border-radius:15px;background:#e5f8eb;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfdfd3;border-radius:12px;font:inherit;background:white;color:var(--ink);margin:6px 0}
+.option{display:block;width:100%;text-align:left;background:#f5faf6;border:1px solid #dcebe0;border-radius:12px;padding:12px;margin:8px 0;color:var(--ink)}
+.option.correct{border:2px solid var(--green);background:#e9f9ef}.option.wrong{border:2px solid #ef7885;background:#fff0f1}
+.word{font-size:22px;font-weight:900;color:var(--dark)}.tag{display:inline-block;background:#eef8f0;color:#27764c;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800}
+.bottom-actions{display:flex;gap:8px;flex-wrap:wrap}.bottom-actions>*{flex:1}
+.story{background:#fff8e9;border:1px solid #f6e2b7;border-radius:16px;padding:14px;line-height:1.7}
+.hidden{display:none!important}.toast{padding:10px;background:#e7f8ed;color:#17633d;border-radius:12px;font-weight:700}
+@media(min-width:650px){.module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🇧🇷 PORTUGUÊS PERSONAL</div><div class="stats"><span class="pill">🔥 <span id="streak">0</span></span><span class="pill">💎 <span id="gems">0</span></span></div></div>
+ <h1>Oi! Vamos aprender? 👋</h1><p>Seu espaço. Seu ritmo. Seu português.</p>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="row"><span class="tag">MISSÃO DE HOJE</span><b>⏱ 30 min</b></div>
+  <h2 style="margin:10px 0 5px">Pequenos passos, grandes conquistas.</h2>
+  <p class="muted">Completa una lección, practica y gana XP para avanzar.</p>
+  <div class="row"><b><span id="xp">0</span> XP</b><span class="muted">Meta diaria: 30 XP</span></div>
+  <div class="progress"><span id="xpbar"></span></div>
+  <button class="btn" style="margin-top:13px" onclick="go('path')">Continuar aprendiendo →</button>
+ </div>
+ <div class="card">
+  <div class="row"><h3 style="margin:0">Tu aventura de aprendizaje</h3><span class="tag">Nivel libre</span></div>
+  <p class="muted">Elige cualquier tema y practica a tu manera.</p>
+  <div class="module-grid" id="homeModules"></div>
+ </div>
+ <div class="card"><div class="row"><div><b>🎯 Reto diario</b><div class="muted">Responde 5 preguntas para ganar 20 XP.</div></div><button class="btn orange small" onclick="startQuiz('daily')">Jugar</button></div></div>
+</section>
+<section id="path" class="screen">
+ <div class="row"><div><h2>Explora tu academia</h2><p class="muted">No hay un único camino: tú eliges.</p></div><span class="tag">8 rutas</span></div>
+ <div class="module-grid" id="allModules"></div>
+ <div class="card"><h3>🎓 Tu nivel</h3><p class="muted">Puedes practicar desde principiante hasta avanzado. La dificultad se elige en cada actividad.</p><select id="level" onchange="saveLevel()"><option>Principiante A1</option><option>Básico A2</option><option>Intermedio B1</option><option>Intermedio alto B2</option><option>Avanzado C1</option></select></div>
+</section>
+<section id="module" class="screen">
+ <button class="btn secondary small" onclick="go('path')">← Volver a rutas</button>
+ <div class="card"><span class="tag" id="moduleTag">RUTA</span><h2 id="moduleTitle">Módulo</h2><p class="muted" id="moduleDesc"></p><div class="lesson-list" id="lessons"></div></div>
+</section>
+<section id="lesson" class="screen">
+ <button class="btn secondary small" onclick="go('module')">← Volver</button>
+ <div class="card"><div class="row"><span class="tag" id="lessonTag">LECCIÓN</span><span class="muted">+10 XP</span></div><h2 id="lessonTitle"></h2><div id="lessonBody"></div><div class="bottom-actions"><button class="btn secondary" onclick="speakCurrent()">🔊 Escuchar</button><button class="btn" onclick="completeLesson()">Completar lección +10 XP</button></div><p class="muted" id="lessonFeedback"></p></div>
+</section>
+<section id="quiz" class="screen">
+ <div class="row"><button class="btn secondary small" onclick="go('path')">Salir</button><span class="tag" id="quizCount">Pregunta 1/5</span></div>
+ <div class="card"><div class="progress"><span id="quizBar"></span></div><h2 id="quizQuestion"></h2><div id="quizOptions"></div><p id="quizFeedback" class="muted"></p><button id="quizNext" class="btn hidden" onclick="nextQuestion()">Continuar</button><div id="quizResult"></div></div>
+</section>
+<section id="teacher" class="screen">
+ <h2>🗣️ Profesor virtual</h2><p class="muted">Escucha portugués brasileño y practica respuestas en voz alta.</p>
+ <div class="card"><span class="tag">PRONUNCIACIÓN PT-BR</span><h3>Escucha y repite</h3><p class="word" id="phrase">Oi! Tudo bem com você?</p><p>¡Hola! ¿Todo bien contigo?</p><button class="btn" onclick="speakPT(document.getElementById('phrase').textContent)">🔊 Escuchar voz brasileña</button><button class="btn secondary" onclick="newPhrase()">Otra frase</button></div>
+ <div class="card"><h3>🎙️ Practica con el micrófono</h3><p class="muted">El reconocimiento depende de la compatibilidad del navegador y sus permisos.</p><button class="btn" onclick="listen()">Empezar a hablar</button><p id="speechResult" class="muted"></p></div>
+ <div class="card"><h3>Escribe tu respuesta</h3><p><b>Como foi o seu dia?</b><br><span class="muted">¿Cómo estuvo tu día?</span></p><textarea id="teacherAnswer" rows="3" placeholder="Meu dia foi muito bom..."></textarea><button class="btn" onclick="checkWriting()">Revisar mi respuesta</button><p id="writingFeedback" class="muted"></p></div>
+</section>
+<section id="dictionary" class="screen">
+ <h2>📚 Mi diccionario</h2><div class="card"><p class="muted">Guarda palabras que quieras recordar.</p><input id="newWord" placeholder="Palabra en portugués"><input id="newMeaning" placeholder="Significado en español"><button class="btn" onclick="addWord()">Guardar palabra</button></div><div id="wordList"></div>
+</section>
+<section id="culture" class="screen">
+ <h2>🎵 Cultura e historias</h2><div class="card"><span class="tag">LECTURA A1</span><h3>Um domingo no Brasil</h3><div class="story">No domingo, Ana acorda cedo. Ela toma café com pão de queijo e depois vai à praia com seus amigos. O dia está ensolarado. À tarde, eles escutam música e conversam.</div><p class="muted">El domingo, Ana se despierta temprano. Desayuna café con pan de queso y luego va a la playa con sus amigos.</p><button class="btn secondary" onclick="speakPT('No domingo, Ana acorda cedo. Ela toma café com pão de queijo e depois vai à praia com seus amigos.')">🔊 Escuchar historia</button><h3>Comprueba tu comprensión</h3><p>O que Ana come no café da manhã?</p><button class="option" onclick="cultureAnswer(this,false)">Arroz e feijão</button><button class="option" onclick="cultureAnswer(this,true)">Pão de queijo</button><button class="option" onclick="cultureAnswer(this,false)">Pizza</button><p id="cultureFeedback" class="muted"></p></div></section>
+<section id="profile" class="screen">
+ <h2>🏆 Mi progreso</h2><div class="card"><div class="row"><div><div class="muted">Experiencia total</div><div class="big"><span id="profileXP">0</span> XP</div></div><div style="font-size:38px">🏅</div></div><div class="progress"><span id="profileBar"></span></div><p>Lecciones completadas: <b id="completed">0</b></p><p>Palabras guardadas: <b id="wordCount">0</b></p><p>Racha actual: <b id="profileStreak">0 días</b></p></div>
+ <div class="card"><h3>Preferencias</h3><p class="muted">30 minutos al día · Portugués brasileño · Aprendizaje libre.</p><button class="btn secondary" onclick="resetAll()">Reiniciar mi progreso</button></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-go="home"><b>🏠</b>Inicio</button><button data-go="path"><b>🧭</b>Aprender</button><button data-go="teacher"><b>🗣️</b>Profesor</button><button data-go="dictionary"><b>📚</b>Palabras</button><button data-go="profile"><b>🏆</b>Perfil</button>
+</nav>
+<script>
+const modules=[
+{id:'talk',name:'Conversación cotidiana',emoji:'💬',desc:'Saluda, preséntate y conversa en situaciones reales.',lessons:[['Cumprimentos','Olá! Tudo bem? Bom dia! Boa tarde! Boa noite!','Saludos: ¡Hola! ¿Todo bien? Buenos días, buenas tardes y buenas noches.'],['Apresentações','Meu nome é Ana. Eu sou do Peru. Muito prazer!','Mi nombre es Ana. Soy de Perú. ¡Mucho gusto!'],['Na conversa','Como você está? Estou bem, obrigado. E você?','¿Cómo estás? Estoy bien, gracias. ¿Y tú?']]},
+{id:'music',name:'Música y cultura',emoji:'🎵',desc:'Descubre expresiones, ritmos y costumbres de Brasil.',lessons:[['Ritmos do Brasil','O Brasil tem muitos ritmos: samba, forró, bossa nova e sertanejo.','Brasil tiene muchos ritmos: samba, forró, bossa nova y sertanejo.'],['Na festa','Vamos dançar? Esta música é muito bonita!','¿Vamos a bailar? ¡Esta música es muy bonita!']]},
+{id:'travel',name:'Viajes',emoji:'✈️',desc:'Muévete por Brasil: aeropuerto, hotel y restaurantes.',lessons:[['No aeroporto','Onde fica o portão de embarque?','¿Dónde está la puerta de embarque?'],['No hotel','Tenho uma reserva no meu nome.','Tengo una reserva a mi nombre.'],['Restaurante','A conta, por favor. O que você recomenda?','La cuenta, por favor. ¿Qué recomienda?']]},
+{id:'vocab',name:'Vocabulario',emoji:'🧠',desc:'Amplía palabras por temas y repasa con frecuencia.',lessons:[['Palavras do dia','Casa, trabalho, cidade, comida, amigo, família.','Casa, trabajo, ciudad, comida, amigo, familia.'],['Adjetivos','Bonito, pequeno, grande, rápido, fácil, difícil.','Bonito, pequeño, grande, rápido, fácil, difícil.']]},
+{id:'grammar',name:'Gramática',emoji:'✍️',desc:'Aprende a construir frases correctas.',lessons:[['Verbo ser','Eu sou, você é, ele é, nós somos, vocês são.','Yo soy, tú eres, él es, nosotros somos, ustedes son.'],['Verbo estar','Eu estou, você está, nós estamos.','Yo estoy, tú estás, nosotros estamos.'],['Artigos','O livro, a casa, os amigos, as escolas.','El libro, la casa, los amigos, las escuelas.']]},
+{id:'stories',name:'Lectura de historias',emoji:'📖',desc:'Lee textos breves y mejora comprensión.',lessons:[['Um dia especial','Hoje é meu aniversário. Minha família prepara uma festa.','Hoy es mi cumpleaños. Mi familia prepara una fiesta.'],['Na cidade','Pedro mora em uma cidade pequena e gosta de caminhar.','Pedro vive en una ciudad pequeña y le gusta caminar.']]},
+{id:'slang',name:'Expresiones populares',emoji:'😎',desc:'Habla de forma más natural y comprende expresiones.',lessons:[['Que legal!','Que legal! = ¡Qué genial! / Nossa! = ¡Vaya!','Expresiones informales brasileñas.'],['Tudo certo','Beleza? = ¿Todo bien? / Valeu! = ¡Gracias!','Expresiones informales: úsalas en contextos amistosos.']]},
+{id:'business',name:'Portugués para negocios',emoji:'💼',desc:'Reuniones, mensajes y vocabulario profesional.',lessons:[['Reunião','Podemos marcar uma reunião para amanhã?','¿Podemos programar una reunión para mañana?'],['Negociação','Gostaria de conversar sobre uma proposta.','Me gustaría conversar sobre una propuesta.']]}
+];
+const quizBank=[
+['¿Cómo se dice “Buenos días”?',['Boa noite','Bom dia','Até logo'],1,'Bom dia = Buenos días.'],
+['¿Qué significa “Muito prazer”?',['Mucho gusto','Hasta luego','Buenas tardes'],0,'Muito prazer = Mucho gusto.'],
+['¿Cómo se dice “Yo soy”?',['Eu tenho','Eu sou','Eu estou'],1,'Eu sou = Yo soy.'],
+['¿Qué significa “Valeu”?',['Por favor','Gracias / ¡Gracias!','Perdón'],1,'Valeu es una forma informal de dar las gracias.'],
+['¿Cómo se dice “¿Dónde está el hotel?”?',['Onde fica o hotel?','Quanto custa?','Que horas são?'],0,'Onde fica o hotel? = ¿Dónde está el hotel?'],
+['“Reunião” significa…',['Vacaciones','Reunión','Restaurante'],1,'Reunião = reunión.'],
+['¿Qué significa “Que legal!”?',['Qué genial','Qué caro','Qué lejos'],0,'Que legal! = ¡Qué genial!']
+];
+let currentModule=null,currentLesson=null,quiz=[],qi=0,score=0,quizMode='daily';
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('pp2_'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('pp2_'+k,JSON.stringify(v))};
+function stats(){return {xp:store.get('xp',0),gems:store.get('gems',0),streak:store.get('streak',0),done:store.get('done',[])}}
+function update(){let s=stats();['xp','profileXP'].forEach(id=>document.getElementById(id).textContent=s.xp);document.getElementById('gems').textContent=s.gems;document.getElementById('streak').textContent=s.streak;document.getElementById('profileStreak').textContent=s.streak+' días';document.getElementById('completed').textContent=s.done.length;document.getElementById('xpbar').style.width=Math.min(100,s.xp/30*100)+'%';document.getElementById('profileBar').style.width=(s.xp%100)+'%';document.getElementById('wordCount').textContent=store.get('words',[]).length}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));if(id==='dictionary')renderWords();if(id==='profile')update();window.scrollTo(0,0)}
+function moduleCard(m){return `<button class="module" onclick="openModule('${m.id}')"><span class="emoji">${m.emoji}</span><strong>${m.name}</strong><small>${m.lessons.length} lecciones · Explorar →</small></button>`}
+document.getElementById('homeModules').innerHTML=modules.slice(0,4).map(moduleCard).join('');
+document.getElementById('allModules').innerHTML=modules.map(moduleCard).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function openModule(id){currentModule=modules.find(m=>m.id===id);document.getElementById('moduleTag').textContent=currentModule.emoji+' RUTA';document.getElementById('moduleTitle').textContent=currentModule.name;document.getElementById('moduleDesc').textContent=currentModule.desc;document.getElementById('lessons').innerHTML=currentModule.lessons.map((l,i)=>`<div class="lesson"><div class="bubble">${i+1}</div><div style="flex:1"><b>${l[0]}</b><div class="muted">Lección breve · +10 XP</div></div><button class="btn small" onclick="openLesson(${i})">Iniciar</button></div>`).join('');go('module')}
+function openLesson(i){currentLesson=currentModule.lessons[i];document.getElementById('lessonTitle').textContent=currentLesson[0];document.getElementById('lessonTag').textContent=currentModule.name.toUpperCase();document.getElementById('lessonBody').innerHTML=`<p class="word">${currentLesson[1]}</p><p>${currentLesson[2]}</p><div class="story"><b>Practica:</b><br>Lee la frase en voz alta tres veces. Identifica las palabras que ya conoces y guarda las nuevas en tu diccionario.</div>`;document.getElementById('lessonFeedback').textContent='';go('lesson')}
+function speakPT(t){if(!('speechSynthesis'in window)){alert('La lectura de voz no está disponible en este navegador.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.88;let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase()==='pt-br');if(v)u.voice=v;speechSynthesis.speak(u)}
+function speakCurrent(){if(currentLesson)speakPT(currentLesson[1])}
+function completeLesson(){let s=stats(),key=currentModule.id+':'+currentLesson[0];if(!s.done.includes(key)){s.done.push(key);store.set('done',s.done);store.set('xp',s.xp+10);store.set('gems',s.gems+2);document.getElementById('lessonFeedback').textContent='🎉 ¡Lección completada! Ganaste 10 XP y 2 gemas.'}else document.getElementById('lessonFeedback').textContent='Esta lección ya está completada. ¡Puedes repasarla!';update()}
+function startQuiz(mode){quizMode=mode;quiz=[...quizBank].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;renderQuestion();go('quiz')}
+function renderQuestion(){let q=quiz[qi];document.getElementById('quizCount').textContent=`Pregunta ${qi+1}/5`;document.getElementById('quizBar').style.width=(qi/5*100)+'%';document.getElementById('quizQuestion').textContent=q[0];document.getElementById('quizFeedback').textContent='';document.getElementById('quizNext').classList.add('hidden');document.getElementById('quizResult').textContent='';document.getElementById('quizOptions').innerHTML=q[1].map((v,i)=>`<button class="option" onclick="answer(${i},this)">${v}</button>`).join('')}
+function answer(i,el){let q=quiz[qi];document.querySelectorAll('#quizOptions button').forEach(b=>b.disabled=true);if(i===q[2]){score++;el.classList.add('correct');document.getElementById('quizFeedback').textContent='¡Muy bien! '+q[3]}else{el.classList.add('wrong');document.querySelectorAll('#quizOptions button')[q[2]].classList.add('correct');document.getElementById('quizFeedback').textContent='Respuesta correcta: '+q[1][q[2]]+'. '+q[3]}document.getElementById('quizNext').classList.remove('hidden');document.getElementById('quizNext').textContent=qi===4?'Ver resultado':'Siguiente'}
+function nextQuestion(){if(qi<4){qi++;renderQuestion()}else{let reward=score*4;store.set('xp',stats().xp+reward);store.set('gems',stats().gems+Math.floor(score/2));document.getElementById('quizQuestion').textContent='¡Reto terminado!';document.getElementById('quizOptions').innerHTML='';document.getElementById('quizFeedback').textContent=`Tu resultado: ${score}/5. Ganaste ${reward} XP.`;document.getElementById('quizNext').classList.add('hidden');update()}}
+function newPhrase(){let p=['Oi! Tudo bem com você?','Meu nome é Antony. Prazer em conhecer você!','Eu estou aprendendo português brasileiro.','Você pode falar mais devagar, por favor?','Que música bonita! Eu adoro o Brasil!'];document.getElementById('phrase').textContent=p[Math.floor(Math.random()*p.length)]}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('speechResult').textContent='El reconocimiento de voz no está disponible aquí. Puedes escuchar y repetir las frases.';return}let r=new SR();r.lang='pt-BR';r.onresult=e=>document.getElementById('speechResult').textContent='Te escuché: '+e.results[0][0].transcript;r.onerror=()=>document.getElementById('speechResult').textContent='No se pudo usar el micrófono. Revisa los permisos.';r.start();document.getElementById('speechResult').textContent='Escuchando...'}
+function checkWriting(){let t=document.getElementById('teacherAnswer').value.trim();document.getElementById('writingFeedback').textContent=t?'¡Buen intento! Revisa que incluyas sujeto y verbo. Puedes escuchar un ejemplo: “Meu dia foi muito bom”.':'Escribe primero una respuesta.'}
+function addWord(){let w=document.getElementById('newWord').value.trim(),m=document.getElementById('newMeaning').value.trim();if(!w||!m)return alert('Escribe la palabra y su significado.');let a=store.get('words',[]);a.unshift({w,m});store.set('words',a);document.getElementById('newWord').value='';document.getElementById('newMeaning').value='';renderWords();update()}
+function renderWords(){let a=store.get('words',[]);document.getElementById('wordList').innerHTML=a.length?a.map((x,i)=>`<div class="card row"><div><b>${x.w}</b><div class="muted">${x.m}</div></div><button class="btn secondary small" onclick="speakPT('${x.w.replace(/'/g,"\\'")}')">🔊</button></div>`).join(''):'<p class="muted">Todavía no guardaste palabras.</p>'}
+function cultureAnswer(el,ok){document.querySelectorAll('#culture .option').forEach(b=>b.disabled=true);el.classList.add(ok?'correct':'wrong');document.getElementById('cultureFeedback').textContent=ok?'Muito bem! Pão de queijo.':'La respuesta correcta es pão de queijo.'}
+function saveLevel(){store.set('level',document.getElementById('level').value)}
+function resetAll(){if(confirm('¿Seguro que quieres borrar tu progreso y diccionario?')){Object.keys(localStorage).filter(k=>k.startsWith('pp2_')).forEach(k=>localStorage.removeItem(k));update();renderWords()}}
+document.getElementById('level').value=store.get('level','Principiante A1');update();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
